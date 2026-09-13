@@ -1,5 +1,6 @@
 extends Node
 
+# Intentionally infinite ammo. Cooldown only — no magazine, no reserve.
 const WORLD_AND_ENEMY_MASK := 1 | 4
 
 @export var pellet_count: int = 8

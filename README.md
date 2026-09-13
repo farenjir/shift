@@ -1,6 +1,6 @@
 # Shift — Prototype 0.2
 
-First-person greybox path (~5 minutes): fast move, shotgun, chasing enemies, exit. No final art. No Shift mechanic yet.
+First-person Backrooms-yellow path (~5 minutes): fast move, infinite shotgun, chasing enemies, exit. Leftover props and fluorescent flicker change each run. No Shift mechanic yet.
 
 Docs: [`.idea/context/01.init.context.md`](.idea/context/01.init.context.md) (why) · [`.idea/docs/01.init.docs.md`](.idea/docs/01.init.docs.md) (what)
 
@@ -26,4 +26,5 @@ Reach the far room for **CLEAR**. Death or clear reloads the scene.
 - You: dark blue capsule (almost unseen in first person)
 - Gun: dark box in front of the camera
 - Enemies: red capsules
-- Rooms: dark grey CSG, dimmer toward the arena, warmer at the exit
+- Rooms: damp carpet, mono-yellow walls, stained tiles, buzzing fluorescents
+- Shotgun: unlimited ammo (cooldown only)
