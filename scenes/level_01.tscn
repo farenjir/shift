@@ -1,11 +1,17 @@
-[gd_scene load_steps=27 format=3]
+[gd_scene load_steps=37 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1_player"]
 [ext_resource type="PackedScene" path="res://scenes/enemy.tscn" id="2_enemy"]
-[ext_resource type="Script" path="res://scripts/hud.gd" id="3_hud"]
+[ext_resource type="PackedScene" path="res://ui/hud.tscn" id="3_hud"]
 [ext_resource type="Script" path="res://scripts/exit.gd" id="4_exit"]
 [ext_resource type="Script" path="res://scripts/level_01.gd" id="5_level"]
 [ext_resource type="Script" path="res://scripts/flicker_light.gd" id="6_flicker"]
+[ext_resource type="PackedScene" path="res://scenes/hum.tscn" id="7_hum"]
+[ext_resource type="PackedScene" path="res://scenes/pickup.tscn" id="8_pickup"]
+[ext_resource type="PackedScene" path="res://scenes/barrel.tscn" id="9_barrel"]
+[ext_resource type="Script" path="res://scripts/shift/shift_director.gd" id="10_shift"]
+[ext_resource type="Script" path="res://scripts/shift/room_trigger.gd" id="11_trig"]
+[ext_resource type="Script" path="res://scripts/world/sliding_door.gd" id="12_door"]
 
 [sub_resource type="Environment" id="Environment_room"]
 background_mode = 1
@@ -99,6 +105,20 @@ roughness = 0.85
 
 [sub_resource type="BoxShape3D" id="BoxShape_exit"]
 size = Vector3(1.8, 2.5, 6)
+
+[sub_resource type="StandardMaterial3D" id="Mat_door"]
+albedo_color = Color(0.48, 0.4, 0.18, 1)
+roughness = 0.86
+
+[sub_resource type="StandardMaterial3D" id="Mat_fake"]
+albedo_color = Color(0.7, 0.62, 0.3, 1)
+roughness = 0.95
+
+[sub_resource type="BoxShape3D" id="BoxShape_trig_d"]
+size = Vector3(16, 3, 6)
+
+[sub_resource type="BoxShape3D" id="BoxShape_trig_e"]
+size = Vector3(16, 3, 16)
 
 [node name="Level01" type="Node3D"]
 script = ExtResource("5_level")
@@ -292,12 +312,20 @@ collision_mask = 0
 size = Vector3(12, 0.5, 10)
 material = SubResource("Mat_ceil_tile")
 
-[node name="BWest" type="CSGBox3D" parent="RoomB"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.25, 1.5, 13)
+[node name="BWestS" type="CSGBox3D" parent="RoomB"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.25, 1.5, 9.4)
 use_collision = true
 collision_layer = 1
 collision_mask = 0
-size = Vector3(0.5, 3, 10)
+size = Vector3(0.5, 3, 2.8)
+material = SubResource("Mat_wall_dirty")
+
+[node name="BWestN" type="CSGBox3D" parent="RoomB"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.25, 1.5, 15.2)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(0.5, 3, 5.6)
 material = SubResource("Mat_wall_dirty")
 
 [node name="BEast" type="CSGBox3D" parent="RoomB"]
@@ -414,12 +442,20 @@ collision_mask = 0
 size = Vector3(6, 3, 0.5)
 material = SubResource("Mat_wall_peel")
 
-[node name="L2North" type="CSGBox3D" parent="HallL2"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1.5, 22.25)
+[node name="L2NorthW" type="CSGBox3D" parent="HallL2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 1.5, 22.25)
 use_collision = true
 collision_layer = 1
 collision_mask = 0
-size = Vector3(6, 3, 0.5)
+size = Vector3(3, 3, 0.5)
+material = SubResource("Mat_wall_peel")
+
+[node name="L2NorthE" type="CSGBox3D" parent="HallL2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 1.5, 22.25)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(3, 3, 0.5)
 material = SubResource("Mat_wall_peel")
 
 [node name="RoomC" type="Node3D" parent="."]
@@ -496,7 +532,7 @@ collision_mask = 0
 size = Vector3(10, 3, 0.5)
 material = SubResource("Mat_wall_stain")
 
-[node name="Enemy1" parent="RoomC" instance=ExtResource("2_enemy")]
+[node name="Enemy1" parent="RoomC" instance=ExtResource("7_hum") groups=["room_c"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 21)
 
 [node name="AlcoveC" type="Node3D" parent="."]
@@ -541,7 +577,7 @@ collision_mask = 0
 size = Vector3(4, 3, 0.5)
 material = SubResource("Mat_wall_water")
 
-[node name="Enemy1" parent="AlcoveC" instance=ExtResource("2_enemy")]
+[node name="Enemy1" parent="AlcoveC" instance=ExtResource("2_enemy") groups=["room_c"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 11.5)
 
 [node name="RoomD" type="Node3D" parent="."]
@@ -634,7 +670,7 @@ collision_mask = 0
 size = Vector3(4, 3, 0.5)
 material = SubResource("Mat_wall_dim")
 
-[node name="Enemy3" parent="JogD" instance=ExtResource("2_enemy")]
+[node name="Enemy3" parent="JogD" instance=ExtResource("7_hum")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, 22.5)
 
 [node name="RoomE" type="Node3D" parent="."]
@@ -695,12 +731,20 @@ collision_mask = 0
 size = Vector3(16, 3, 0.5)
 material = SubResource("Mat_wall_stain")
 
-[node name="ENorth" type="CSGBox3D" parent="RoomE"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46, 1.5, 26.25)
+[node name="ENorthW" type="CSGBox3D" parent="RoomE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.9, 1.5, 26.25)
 use_collision = true
 collision_layer = 1
 collision_mask = 0
-size = Vector3(16, 3, 0.5)
+size = Vector3(9.8, 3, 0.5)
+material = SubResource("Mat_wall_stain")
+
+[node name="ENorthE" type="CSGBox3D" parent="RoomE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 1.5, 26.25)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(4, 3, 0.5)
 material = SubResource("Mat_wall_stain")
 
 [node name="EPillarA" type="CSGBox3D" parent="RoomE"]
@@ -719,23 +763,20 @@ collision_mask = 0
 size = Vector3(1.4, 3, 1.4)
 material = SubResource("Mat_pillar_mono")
 
-[node name="Enemy1" parent="RoomE" instance=ExtResource("2_enemy")]
+[node name="Enemy1" parent="RoomE" instance=ExtResource("2_enemy") groups=["room_e"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41, 0, 12)
 
-[node name="Enemy2" parent="RoomE" instance=ExtResource("2_enemy")]
+[node name="Enemy2" parent="RoomE" instance=ExtResource("2_enemy") groups=["room_e"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 0, 12)
 
-[node name="Enemy3" parent="RoomE" instance=ExtResource("2_enemy")]
+[node name="Enemy3" parent="RoomE" instance=ExtResource("2_enemy") groups=["room_e"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42, 0, 18)
 
-[node name="Enemy4" parent="RoomE" instance=ExtResource("2_enemy")]
+[node name="Enemy4" parent="RoomE" instance=ExtResource("7_hum") groups=["room_e"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 0, 18)
 
-[node name="Enemy5" parent="RoomE" instance=ExtResource("2_enemy")]
+[node name="Enemy5" parent="RoomE" instance=ExtResource("7_hum") groups=["room_e"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41, 0, 24)
-
-[node name="Enemy6" parent="RoomE" instance=ExtResource("2_enemy")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51, 0, 24)
 
 [node name="RoomF" type="Node3D" parent="."]
 
@@ -779,10 +820,10 @@ collision_mask = 0
 size = Vector3(8, 3, 0.5)
 material = SubResource("Mat_wall_sick")
 
-[node name="Enemy1" parent="RoomF" instance=ExtResource("2_enemy")]
+[node name="Enemy1" parent="RoomF" instance=ExtResource("7_hum")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57, 0, 16)
 
-[node name="Enemy2" parent="RoomF" instance=ExtResource("2_enemy")]
+[node name="Enemy2" parent="RoomF" instance=ExtResource("7_hum")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 0, 20)
 
 [node name="Fixtures" type="Node3D" parent="."]
@@ -952,37 +993,384 @@ collision_mask = 0
 size = Vector3(0.7, 1.4, 1.1)
 material = SubResource("Mat_prop")
 
+[node name="Secret1" type="Node3D" parent="."]
+
+[node name="S1Floor" type="CSGBox3D" parent="Secret1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.2, -0.25, 11.6)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(4.4, 0.5, 3.4)
+material = SubResource("Mat_carpet_wet")
+
+[node name="S1Ceiling" type="CSGBox3D" parent="Secret1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.2, 3.15, 11.6)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(4.4, 0.5, 3.4)
+material = SubResource("Mat_ceil_dead")
+
+[node name="S1West" type="CSGBox3D" parent="Secret1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.45, 1.5, 11.6)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(0.5, 3, 3.4)
+material = SubResource("Mat_wall_dirty")
+
+[node name="S1South" type="CSGBox3D" parent="Secret1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.2, 1.5, 9.85)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(4.4, 3, 0.5)
+material = SubResource("Mat_wall_dirty")
+
+[node name="S1North" type="CSGBox3D" parent="Secret1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.2, 1.5, 13.35)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(4.4, 3, 0.5)
+material = SubResource("Mat_wall_dirty")
+
+[node name="SecretCabinet" type="CSGBox3D" parent="Secret1" groups=["keep"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0.75, 10.2)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(0.8, 1.5, 1.3)
+material = SubResource("Mat_prop")
+
+[node name="AlcoveL" type="Node3D" parent="."]
+
+[node name="LBridge" type="CSGBox3D" parent="AlcoveL"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, -0.25, 22.5)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(2.2, 0.5, 1.2)
+material = SubResource("Mat_carpet")
+
+[node name="LFloor" type="CSGBox3D" parent="AlcoveL"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, -0.25, 24.6)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(3.4, 0.5, 4.2)
+material = SubResource("Mat_carpet_wet")
+
+[node name="LCeiling" type="CSGBox3D" parent="AlcoveL"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 3.15, 24.6)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(3.4, 0.5, 4.2)
+material = SubResource("Mat_ceil_water")
+
+[node name="LWest" type="CSGBox3D" parent="AlcoveL"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.25, 1.5, 24.6)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(0.5, 3, 4.2)
+material = SubResource("Mat_wall_peel")
+
+[node name="LEast" type="CSGBox3D" parent="AlcoveL"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.75, 1.5, 24.6)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(0.5, 3, 4.2)
+material = SubResource("Mat_wall_peel")
+
+[node name="LNorth" type="CSGBox3D" parent="AlcoveL"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1.5, 26.75)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(3.4, 3, 0.5)
+material = SubResource("Mat_wall_peel")
+
+[node name="FakeWallL" type="CSGBox3D" parent="AlcoveL" groups=["shift_beat1"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1.5, 22.25)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(2.2, 3, 0.2)
+material = SubResource("Mat_fake")
+
+[node name="Secret2" type="Node3D" parent="."]
+
+[node name="EBridge" type="CSGBox3D" parent="Secret2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.9, -0.25, 26.3)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(2.4, 0.5, 1.0)
+material = SubResource("Mat_carpet_stain")
+
+[node name="E2Floor" type="CSGBox3D" parent="Secret2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.9, -0.25, 28.5)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(3.6, 0.5, 4.2)
+material = SubResource("Mat_carpet_stain")
+
+[node name="E2Ceiling" type="CSGBox3D" parent="Secret2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.9, 3.15, 28.5)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(3.6, 0.5, 4.2)
+material = SubResource("Mat_ceil_dead")
+
+[node name="E2West" type="CSGBox3D" parent="Secret2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.05, 1.5, 28.5)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(0.5, 3, 4.2)
+material = SubResource("Mat_wall_stain")
+
+[node name="E2East" type="CSGBox3D" parent="Secret2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.75, 1.5, 28.5)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(0.5, 3, 4.2)
+material = SubResource("Mat_wall_stain")
+
+[node name="E2North" type="CSGBox3D" parent="Secret2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.9, 1.5, 30.65)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(3.6, 3, 0.5)
+material = SubResource("Mat_wall_stain")
+
+[node name="FakeWallE" type="CSGBox3D" parent="Secret2" groups=["shift_beat2"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.9, 1.5, 26.25)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(2.3, 3, 0.2)
+material = SubResource("Mat_fake")
+
+[node name="Doors" type="Node3D" parent="."]
+
+[node name="DoorAB" type="CSGBox3D" parent="Doors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 4.4)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(2.7, 2.7, 0.14)
+material = SubResource("Mat_door")
+script = ExtResource("12_door")
+start_open = true
+slide_distance = 2.6
+trigger_size = Vector3(4, 3, 5)
+
+[node name="DoorD" type="CSGBox3D" parent="Doors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.25, 1.5, 18)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(0.14, 2.7, 2.7)
+material = SubResource("Mat_door")
+script = ExtResource("12_door")
+slide_axis = Vector3(0, 1, 0)
+slide_distance = 2.6
+trigger_size = Vector3(5, 3, 4.5)
+
+[node name="DoorE" type="CSGBox3D" parent="Doors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.85, 1.5, 18)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(0.14, 2.7, 2.7)
+material = SubResource("Mat_door")
+script = ExtResource("12_door")
+slide_distance = 2.6
+trigger_size = Vector3(5, 3, 4.5)
+
+[node name="Pickups" type="Node3D" parent="."]
+
+[node name="HealthA" parent="Pickups" instance=ExtResource("8_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.6)
+kind = 0
+amount = 25
+banner = "+25"
+
+[node name="ShotgunB" parent="Pickups" instance=ExtResource("8_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0.55, 8.85)
+kind = 3
+amount = 8
+ammo_type = &"shells"
+weapon_slot = 1
+banner = "SHOTGUN"
+
+[node name="DeskShotgun" type="CSGBox3D" parent="Pickups" groups=["keep", "no_skin"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0.4, 9.5)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(1.6, 0.8, 0.7)
+material = SubResource("Mat_prop_dark")
+
+[node name="ShellsSecret1" parent="Pickups" instance=ExtResource("8_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.2, 0, 11.6)
+kind = 2
+amount = 8
+ammo_type = &"shells"
+is_secret = true
+banner = "SHELLS"
+
+[node name="BulletsB" parent="Pickups" instance=ExtResource("8_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 0, 16.6)
+kind = 2
+amount = 16
+ammo_type = &"bullets"
+banner = "BULLETS"
+
+[node name="HealthAfterB" parent="Pickups" instance=ExtResource("8_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 20.2)
+kind = 0
+amount = 25
+banner = "+25"
+
+[node name="ArmorC" parent="Pickups" instance=ExtResource("8_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.6, 0, 21.6)
+kind = 1
+amount = 50
+banner = "AR +50"
+
+[node name="BulletsC" parent="Pickups" instance=ExtResource("8_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.8, 0, 15.2)
+kind = 2
+amount = 16
+ammo_type = &"bullets"
+banner = "BULLETS"
+
+[node name="HealthAlcoveC" parent="Pickups" instance=ExtResource("8_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 10.6)
+kind = 0
+amount = 25
+banner = "+25"
+
+[node name="NailerL" parent="Pickups" instance=ExtResource("8_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 25.3)
+kind = 3
+amount = 50
+ammo_type = &"nails"
+weapon_slot = 2
+banner = "NAILER"
+
+[node name="NailsL" parent="Pickups" instance=ExtResource("8_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.1, 0, 24.4)
+kind = 2
+amount = 20
+ammo_type = &"nails"
+banner = "NAILS"
+
+[node name="ShellsD" parent="Pickups" instance=ExtResource("8_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0, 16.4)
+kind = 2
+amount = 4
+ammo_type = &"shells"
+banner = "SHELLS"
+
+[node name="BulletsD" parent="Pickups" instance=ExtResource("8_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.2, 0, 19.4)
+kind = 2
+amount = 16
+ammo_type = &"bullets"
+banner = "BULLETS"
+
+[node name="HealthBeforeE" parent="Pickups" instance=ExtResource("8_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.2, 0, 18)
+kind = 0
+amount = 25
+banner = "+25"
+
+[node name="BulletsE" parent="Pickups" instance=ExtResource("8_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 12.5)
+kind = 2
+amount = 12
+ammo_type = &"bullets"
+banner = "BULLETS"
+
+[node name="ShellsE" parent="Pickups" instance=ExtResource("8_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 0, 23.5)
+kind = 2
+amount = 4
+ammo_type = &"shells"
+banner = "SHELLS"
+
+[node name="NailsE" parent="Pickups" instance=ExtResource("8_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 0, 11.3)
+kind = 2
+amount = 10
+ammo_type = &"nails"
+banner = "NAILS"
+
+[node name="ArmorSecret2" parent="Pickups" instance=ExtResource("8_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.9, 0, 29)
+kind = 1
+amount = 50
+is_secret = true
+banner = "AR +50"
+
+[node name="Barrels" type="Node3D" parent="."]
+
+[node name="BarrelD" parent="Barrels" instance=ExtResource("9_barrel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.4, 0, 16.55)
+
+[node name="BarrelE1" parent="Barrels" instance=ExtResource("9_barrel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.3, 0, 11.15)
+
+[node name="BarrelE2" parent="Barrels" instance=ExtResource("9_barrel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52.7, 0, 24.55)
+
+[node name="ShiftDirector" type="Node" parent="."]
+script = ExtResource("10_shift")
+
+[node name="TriggerD" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 1.4, 18)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("11_trig")
+room_id = &"d"
+
+[node name="ColD" type="CollisionShape3D" parent="TriggerD"]
+shape = SubResource("BoxShape_trig_d")
+
+[node name="TriggerE" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46, 1.4, 18)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("11_trig")
+room_id = &"e"
+
+[node name="ColE" type="CollisionShape3D" parent="TriggerE"]
+shape = SubResource("BoxShape_trig_e")
+
+[node name="HumShift1" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 0, 19.4)
+
+[node name="LockerShift2" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51, 0, 24)
+
 [node name="Player" parent="." instance=ExtResource("1_player")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -2, 0, -2)
 
-[node name="HUD" type="CanvasLayer" parent="."]
+[node name="HUDLayer" type="CanvasLayer" parent="."]
 
-[node name="HealthLabel" type="Label" parent="HUD"]
-offset_left = 24.0
-offset_top = 20.0
-offset_right = 280.0
-offset_bottom = 56.0
-theme_override_colors/font_color = Color(0.82, 0.78, 0.42, 1)
-theme_override_font_sizes/font_size = 22
-text = "HP --"
-script = ExtResource("3_hud")
-
-[node name="ClearLabel" type="Label" parent="HUD"]
-visible = false
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -160.0
-offset_top = -40.0
-offset_right = 160.0
-offset_bottom = 40.0
-theme_override_colors/font_color = Color(0.82, 0.78, 0.42, 1)
-theme_override_font_sizes/font_size = 48
-text = "CLEAR"
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="HUD" parent="HUDLayer" instance=ExtResource("3_hud")]
 
 [node name="Exit" type="Area3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61, 1.25, 18)
@@ -990,7 +1378,6 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("4_exit")
-clear_label = NodePath("../HUD/ClearLabel")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Exit"]
 shape = SubResource("BoxShape_exit")

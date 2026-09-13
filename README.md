@@ -1,14 +1,16 @@
-# Shift — Prototype 0.2
+# Shift — Slice 1.0
 
-First-person Backrooms-yellow path (~5 minutes): fast move, infinite shotgun, chasing enemies, exit. Leftover props and fluorescent flicker change each run. No Shift mechanic yet.
+Five-minute first-person path: Backrooms yellow, three weapons, armor, exploding barrels, two Shift beats. Original names and audio — not a Doom remake.
 
 Docs: [`.idea/context/01.init.context.md`](.idea/context/01.init.context.md) (why) · [`.idea/docs/01.init.docs.md`](.idea/docs/01.init.docs.md) (what)
 
 ## Open
 
-1. Install [Godot 4.3+](https://godotengine.org/download) (Compatibility / Standard).
+1. Install [Godot 4.3+](https://godotengine.org/download) (Compatibility / Standard). Project is set to 4.7.
 2. Godot → **Import** → select `shift/project.godot`.
-3. Press **F5** (main scene is `scenes/level_01.tscn`).
+3. Press **F5** (main scene is `ui/title.tscn`). **Start** loads `scenes/level_01.tscn`.
+
+Sandbox greybox (not the F5 scene): `scenes/main.tscn`.
 
 ## Controls
 
@@ -17,14 +19,18 @@ Docs: [`.idea/context/01.init.context.md`](.idea/context/01.init.context.md) (wh
 | Move | W A S D |
 | Look | Mouse |
 | Shoot | Left click |
-| Free / recapture mouse | Esc |
+| Weapon 1 / 2 / 3 | `1` pistol · `2` shotgun · `3` nailer |
+| Next / previous weapon | Mouse wheel |
+| Pause | Esc — resume, mouse sensitivity, quit to title |
 
-Reach the far room for **CLEAR**. Death or clear reloads the scene.
+Ammo is limited. Shotgun and nailer will not fire at 0 (dry click). Pistol starts with 40 bullets. Shotgun is on a desk in room B. Nailer appears after the first Shift.
+
+Death opens **YOU DIED** (time + kills). The exit in F opens **CLEAR** (time, kills, shifts, secrets x/2). Restart and Title go through the `Game` autoload — the player script does not reload the scene itself.
 
 ## Readable placeholders
 
-- You: dark blue capsule (almost unseen in first person)
-- Gun: dark box in front of the camera
-- Enemies: red capsules
+- You: dark blue capsule
+- Pistol / shotgun / nailer: distinct viewmodel boxes
+- Stain: red chaser · Hum: sick yellow-green kite · Locker: dark brown tank
 - Rooms: damp carpet, mono-yellow walls, stained tiles, buzzing fluorescents
-- Shotgun: unlimited ammo (cooldown only)
+- HUD: big dirty-yellow **AR / HP / AM** + weapon slots

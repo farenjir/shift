@@ -1,10 +1,10 @@
 extends Node3D
 
-## Each run toggles leftover office junk and fluorescent states
-## so rooms do not dress the same way twice.
+## Leftover office junk still varies; gameplay props stay put.
 
 
 func _ready() -> void:
+	LiminalSkin.apply(self)
 	_vary_props()
 	_vary_lights()
 
@@ -14,6 +14,8 @@ func _vary_props() -> void:
 	if props == null:
 		return
 	for child in props.get_children():
+		if child.is_in_group("keep"):
+			continue
 		var show := randf() > 0.38
 		child.visible = show
 		if child is CSGShape3D:
@@ -30,6 +32,8 @@ func _vary_lights() -> void:
 
 
 func _roll_light(light: OmniLight3D) -> void:
+	if light.get("killed") == true:
+		return
 	var base := float(light.get("base_energy"))
 	if base <= 0.0:
 		base = maxf(light.light_energy, 0.8)

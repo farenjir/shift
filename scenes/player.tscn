@@ -1,8 +1,11 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=17 format=3]
 
 [ext_resource type="Script" path="res://scripts/player.gd" id="1_player"]
-[ext_resource type="Script" path="res://scripts/shotgun.gd" id="2_shotgun"]
-[ext_resource type="Script" path="res://scripts/health.gd" id="3_health"]
+[ext_resource type="Script" path="res://scripts/health.gd" id="2_health"]
+[ext_resource type="Script" path="res://scripts/player/loadout.gd" id="3_loadout"]
+[ext_resource type="Script" path="res://scripts/weapons/pistol.gd" id="4_pistol"]
+[ext_resource type="Script" path="res://scripts/weapons/shotgun.gd" id="5_shotgun"]
+[ext_resource type="Script" path="res://scripts/weapons/nailer.gd" id="6_nailer"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.4
@@ -15,11 +18,32 @@ albedo_color = Color(0.16, 0.24, 0.4, 1)
 radius = 0.4
 height = 1.8
 
-[sub_resource type="StandardMaterial3D" id="Mat_gun"]
-albedo_color = Color(0.18, 0.16, 0.14, 1)
+[sub_resource type="StandardMaterial3D" id="Mat_pistol"]
+albedo_color = Color(0.14, 0.14, 0.16, 1)
 
-[sub_resource type="BoxMesh" id="BoxMesh_gun"]
-size = Vector3(0.12, 0.12, 0.55)
+[sub_resource type="BoxMesh" id="BoxMesh_pistol"]
+size = Vector3(0.07, 0.11, 0.26)
+
+[sub_resource type="StandardMaterial3D" id="Mat_shotgun"]
+albedo_color = Color(0.28, 0.18, 0.1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_shotgun"]
+size = Vector3(0.12, 0.14, 0.58)
+
+[sub_resource type="StandardMaterial3D" id="Mat_nailer"]
+albedo_color = Color(0.36, 0.42, 0.22, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_nailer"]
+size = Vector3(0.06, 0.07, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="Mat_flash"]
+albedo_color = Color(1, 0.86, 0.45, 1)
+emission_enabled = true
+emission = Color(1, 0.8, 0.35, 1)
+emission_energy_multiplier = 4.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_flash"]
+size = Vector3(0.04, 0.04, 0.08)
 
 [node name="Player" type="CharacterBody3D" groups=["player"]]
 collision_layer = 2
@@ -47,14 +71,56 @@ fov = 90.0
 [node name="WeaponPivot" type="Node3D" parent="Head"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, -0.22, -0.48)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Head/WeaponPivot"]
-mesh = SubResource("BoxMesh_gun")
-surface_material_override/0 = SubResource("Mat_gun")
+[node name="ViewPistol" type="MeshInstance3D" parent="Head/WeaponPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, 0.08)
+mesh = SubResource("BoxMesh_pistol")
+surface_material_override/0 = SubResource("Mat_pistol")
 cast_shadow = 0
 
-[node name="Shotgun" type="Node" parent="."]
-script = ExtResource("2_shotgun")
+[node name="ViewShotgun" type="MeshInstance3D" parent="Head/WeaponPivot"]
+visible = false
+mesh = SubResource("BoxMesh_shotgun")
+surface_material_override/0 = SubResource("Mat_shotgun")
+cast_shadow = 0
+
+[node name="ViewNailer" type="MeshInstance3D" parent="Head/WeaponPivot"]
+visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 0.02, 0)
+mesh = SubResource("BoxMesh_nailer")
+surface_material_override/0 = SubResource("Mat_nailer")
+cast_shadow = 0
+
+[node name="MuzzleMesh" type="MeshInstance3D" parent="Head/WeaponPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.34)
+visible = false
+mesh = SubResource("BoxMesh_flash")
+surface_material_override/0 = SubResource("Mat_flash")
+cast_shadow = 0
+
+[node name="MuzzleFlash" type="OmniLight3D" parent="Head/WeaponPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.36)
+visible = false
+light_color = Color(1, 0.82, 0.45, 1)
+light_energy = 0.0
+omni_range = 2.4
+
+[node name="Loadout" type="Node" parent="."]
+script = ExtResource("3_loadout")
+start_bullets = 40
+start_shells = 0
+start_nails = 0
+
+[node name="Pistol" type="Node" parent="Loadout"]
+script = ExtResource("4_pistol")
+
+[node name="Shotgun" type="Node" parent="Loadout"]
+script = ExtResource("5_shotgun")
+
+[node name="Nailer" type="Node" parent="Loadout"]
+script = ExtResource("6_nailer")
 
 [node name="Health" type="Node" parent="."]
-script = ExtResource("3_health")
+script = ExtResource("2_health")
 max_health = 100
+uses_armor = true
+start_armor = 0

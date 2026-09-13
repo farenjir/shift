@@ -1,0 +1,50 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/locker.gd" id="1_locker"]
+[ext_resource type="Script" path="res://scripts/health.gd" id="2_health"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.52
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_locker"]
+albedo_color = Color(0.28, 0.16, 0.08, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_body"]
+radius = 0.52
+height = 1.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_shoulders"]
+size = Vector3(1.25, 0.28, 0.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_block"]
+size = Vector3(0.55, 0.7, 0.35)
+
+[node name="Locker" type="CharacterBody3D" groups=["locker"]]
+collision_layer = 4
+collision_mask = 3
+floor_stop_on_slope = true
+script = ExtResource("1_locker")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("CapsuleMesh_body")
+surface_material_override/0 = SubResource("Mat_locker")
+
+[node name="Shoulders" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0)
+mesh = SubResource("BoxMesh_shoulders")
+surface_material_override/0 = SubResource("Mat_locker")
+
+[node name="Block" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0.28)
+mesh = SubResource("BoxMesh_block")
+surface_material_override/0 = SubResource("Mat_locker")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("2_health")
+max_health = 140
