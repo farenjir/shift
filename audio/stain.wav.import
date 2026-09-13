@@ -2,12 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://a001c09ec54c1"
-path="res://.godot/imported/stain.wav-e995fca9.sample"
+uid="uid://001c1aec54c1"
+path="res://.godot/imported/stain.wav-6693322c3608a8cbc4fc787e3fd00510.sample"
 
 [deps]
 
 source_file="res://audio/stain.wav"
+dest_files=["res://.godot/imported/stain.wav-6693322c3608a8cbc4fc787e3fd00510.sample"]
 
 [params]
 

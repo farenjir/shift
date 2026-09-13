@@ -2,12 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://aad5f8010de99"
-path="res://.godot/imported/fluorescent.wav-9722c889.sample"
+uid="uid://d5f8010dfba"
+path="res://.godot/imported/fluorescent.wav-61aab32a267b4901be7d1d14541645ce.sample"
 
 [deps]
 
 source_file="res://audio/fluorescent.wav"
+dest_files=["res://.godot/imported/fluorescent.wav-61aab32a267b4901be7d1d14541645ce.sample"]
 
 [params]
 

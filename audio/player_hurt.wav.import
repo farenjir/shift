@@ -2,12 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://a67ddb14388b9"
-path="res://.godot/imported/player_hurt.wav-f217edc7.sample"
+uid="uid://67ddb14388ca"
+path="res://.godot/imported/player_hurt.wav-ff155c0946714c86ae265e3669534cda.sample"
 
 [deps]
 
 source_file="res://audio/player_hurt.wav"
+dest_files=["res://.godot/imported/player_hurt.wav-ff155c0946714c86ae265e3669534cda.sample"]
 
 [params]
 

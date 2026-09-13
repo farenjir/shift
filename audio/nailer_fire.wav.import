@@ -2,12 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://a4c1d8e19c51f"
-path="res://.godot/imported/nailer_fire.wav-5159f4d1.sample"
+uid="uid://4c1d8e2ac51f"
+path="res://.godot/imported/nailer_fire.wav-d7f54fac00a812a4d75e0e7d81de7485.sample"
 
 [deps]
 
 source_file="res://audio/nailer_fire.wav"
+dest_files=["res://.godot/imported/nailer_fire.wav-d7f54fac00a812a4d75e0e7d81de7485.sample"]
 
 [params]
 

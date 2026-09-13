@@ -2,12 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://a19ac5c2fe788"
-path="res://.godot/imported/hum.wav-4c2fb46c.sample"
+uid="uid://2aac5c2fe788"
+path="res://.godot/imported/hum.wav-c2d7f7bb1512d16cc4472c3521fa9c7c.sample"
 
 [deps]
 
 source_file="res://audio/hum.wav"
+dest_files=["res://.godot/imported/hum.wav-c2d7f7bb1512d16cc4472c3521fa9c7c.sample"]
 
 [params]
 

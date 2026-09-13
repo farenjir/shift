@@ -2,12 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://a3f208b9f9da3"
-path="res://.godot/imported/music_clean.wav-27f80a74.sample"
+uid="uid://3f208cagada3"
+path="res://.godot/imported/music_clean.wav-c6b6638bfd04933c96d07e56f7de7d9b.sample"
 
 [deps]
 
 source_file="res://audio/music_clean.wav"
+dest_files=["res://.godot/imported/music_clean.wav-c6b6638bfd04933c96d07e56f7de7d9b.sample"]
 
 [params]
 

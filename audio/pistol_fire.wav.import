@@ -2,12 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://a1e8d04747c0f"
-path="res://.godot/imported/pistol_fire.wav-03fc7c14.sample"
+uid="uid://1e8d04747c0f"
+path="res://.godot/imported/pistol_fire.wav-75eda0de11bacaaa4161c14e3c43684c.sample"
 
 [deps]
 
 source_file="res://audio/pistol_fire.wav"
+dest_files=["res://.godot/imported/pistol_fire.wav-75eda0de11bacaaa4161c14e3c43684c.sample"]
 
 [params]
 

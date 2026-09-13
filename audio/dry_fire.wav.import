@@ -2,12 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://a6ca061ea7858"
-path="res://.godot/imported/dry_fire.wav-a90ffba7.sample"
+uid="uid://6ca061ea7858"
+path="res://.godot/imported/dry_fire.wav-b584b6f791abbc40ec37d4c4e5af2b1e.sample"
 
 [deps]
 
 source_file="res://audio/dry_fire.wav"
+dest_files=["res://.godot/imported/dry_fire.wav-b584b6f791abbc40ec37d4c4e5af2b1e.sample"]
 
 [params]
 

@@ -2,12 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://a374dd0395b8b"
-path="res://.godot/imported/pickup.wav-0eb9c1b7.sample"
+uid="uid://374dd04a5b8b"
+path="res://.godot/imported/pickup.wav-50ccb85162b55cb36c5fcbb14a14a19a.sample"
 
 [deps]
 
 source_file="res://audio/pickup.wav"
+dest_files=["res://.godot/imported/pickup.wav-50ccb85162b55cb36c5fcbb14a14a19a.sample"]
 
 [params]
 

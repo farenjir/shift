@@ -2,12 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://a6c67a4721830"
-path="res://.godot/imported/locker.wav-f8c46c67.sample"
+uid="uid://6c67a4721830"
+path="res://.godot/imported/locker.wav-8e9e704de84f7b9e1368e0956ddfc38d.sample"
 
 [deps]
 
 source_file="res://audio/locker.wav"
+dest_files=["res://.godot/imported/locker.wav-8e9e704de84f7b9e1368e0956ddfc38d.sample"]
 
 [params]
 

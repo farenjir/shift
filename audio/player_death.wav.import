@@ -2,12 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://a07b9ef02b05e"
-path="res://.godot/imported/player_death.wav-8ca0cf07.sample"
+uid="uid://07caef02b05e"
+path="res://.godot/imported/player_death.wav-c10eaf5be1ee09a63e26ebfac18fa1b8.sample"
 
 [deps]
 
 source_file="res://audio/player_death.wav"
+dest_files=["res://.godot/imported/player_death.wav-c10eaf5be1ee09a63e26ebfac18fa1b8.sample"]
 
 [params]
 
