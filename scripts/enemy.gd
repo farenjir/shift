@@ -4,6 +4,7 @@ extends CharacterBody3D
 @export var contact_damage: int = 15
 @export var contact_range: float = 1.8
 @export var contact_cooldown: float = 0.6
+@export var aggro_range: float = 18.0
 @export var gravity: float = 20.0
 
 @onready var health: Health = $Health
@@ -26,6 +27,15 @@ func _physics_process(delta: float) -> void:
 	var to_player := _player.global_position - global_position
 	to_player.y = 0.0
 	var distance := to_player.length()
+	if distance > aggro_range:
+		velocity.x = 0.0
+		velocity.z = 0.0
+		if not is_on_floor():
+			velocity.y -= gravity * delta
+		else:
+			velocity.y = 0.0
+		move_and_slide()
+		return
 	if distance > 0.08:
 		var dir := to_player.normalized()
 		velocity.x = dir.x * speed

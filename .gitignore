@@ -1,0 +1,44 @@
+# Godot 4 — cache and generated imports (keep *.import and *.uid in git)
+.godot/
+.nomedia
+
+# Android export folder Godot creates next to the project
+/android/
+
+# Export credentials (keep export_presets.cfg if you add one)
+export.cfg
+export_credentials.cfg
+
+# Generated translation binaries from CSV
+*.translation
+
+# C# / Mono (unused here; keep ignored if added later)
+.mono/
+data_*/
+mono_crash.*.json
+*.csproj.user
+
+# Local builds and packaged games
+/export/
+/exports/
+/builds/
+/build/
+*.apk
+*.aab
+*.pck
+
+# OS / editor junk
+Thumbs.db
+Desktop.ini
+.DS_Store
+*~
+*.swp
+
+# JetBrains / Cursor workspace clutter — keep project docs
+.idea/*
+!.idea/docs/
+!.idea/context/
+!.idea/docs/**
+!.idea/context/**
+.vscode/
+*.code-workspace

@@ -1,14 +1,14 @@
-# Shift — Prototype 0.1
+# Shift — Prototype 0.2
 
-First-person greybox room: fast move, shotgun, one chasing enemy. No final art. No Shift mechanic yet.
+First-person greybox path (~5 minutes): fast move, shotgun, chasing enemies, exit. No final art. No Shift mechanic yet.
 
-Docs: [`docs/01.init.context.md`](docs/01.init.context.md) (why) · [`docs/01.init.docs.md`](docs/01.init.docs.md) (what)
+Docs: [`.idea/context/01.init.context.md`](.idea/context/01.init.context.md) (why) · [`.idea/docs/01.init.docs.md`](.idea/docs/01.init.docs.md) (what)
 
 ## Open
 
 1. Install [Godot 4.3+](https://godotengine.org/download) (Compatibility / Standard).
 2. Godot → **Import** → select `shift/project.godot`.
-3. Press **F5** (main scene is `scenes/main.tscn`).
+3. Press **F5** (main scene is `scenes/level_01.tscn`).
 
 ## Controls
 
@@ -19,9 +19,11 @@ Docs: [`docs/01.init.context.md`](docs/01.init.context.md) (why) · [`docs/01.in
 | Shoot | Left click |
 | Free / recapture mouse | Esc |
 
+Reach the far room for **CLEAR**. Death or clear reloads the scene.
+
 ## Readable placeholders
 
 - You: dark blue capsule (almost unseen in first person)
 - Gun: dark box in front of the camera
 - Enemies: red capsules
-- Room: dark grey CSG, dim light
+- Rooms: dark grey CSG, dimmer toward the arena, warmer at the exit

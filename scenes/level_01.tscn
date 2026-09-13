@@ -1,0 +1,731 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" path="res://scenes/enemy.tscn" id="2_enemy"]
+[ext_resource type="Script" path="res://scripts/hud.gd" id="3_hud"]
+[ext_resource type="Script" path="res://scripts/exit.gd" id="4_exit"]
+
+[sub_resource type="Environment" id="Environment_room"]
+background_mode = 1
+background_color = Color(0.04, 0.04, 0.05, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.16, 0.14, 0.12, 1)
+ambient_light_energy = 0.22
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="Mat_floor"]
+albedo_color = Color(0.12, 0.12, 0.13, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_wall"]
+albedo_color = Color(0.22, 0.21, 0.2, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_ceiling"]
+albedo_color = Color(0.08, 0.08, 0.09, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_pillar"]
+albedo_color = Color(0.28, 0.26, 0.24, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape_exit"]
+size = Vector3(1.8, 2.5, 6)
+
+[node name="Level01" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_room")
+
+[node name="Lights" type="Node3D" parent="."]
+
+[node name="LightA" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 0)
+light_color = Color(1, 0.82, 0.7, 1)
+light_energy = 2.4
+omni_range = 16
+shadow_enabled = true
+
+[node name="LightB" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 13)
+light_color = Color(1, 0.82, 0.7, 1)
+light_energy = 2
+omni_range = 14
+
+[node name="LightL" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 2.8, 20.5)
+light_color = Color(0.7, 0.68, 0.62, 1)
+light_energy = 0.5
+omni_range = 8
+
+[node name="LightC" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 3, 19)
+light_color = Color(0.85, 0.75, 0.65, 1)
+light_energy = 1.4
+omni_range = 12
+
+[node name="LightD" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 2.8, 18)
+light_color = Color(0.55, 0.62, 0.7, 1)
+light_energy = 0.9
+omni_range = 10
+
+[node name="LightE1" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42, 3, 14)
+light_color = Color(0.55, 0.62, 0.7, 1)
+light_energy = 0.65
+omni_range = 10
+
+[node name="LightE2" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 3, 22)
+light_color = Color(0.55, 0.62, 0.7, 1)
+light_energy = 0.6
+omni_range = 10
+
+[node name="LightF" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58, 3.2, 18)
+light_color = Color(1, 0.82, 0.7, 1)
+light_energy = 2.2
+omni_range = 10
+
+[node name="RoomA" type="Node3D" parent="."]
+
+[node name="AFloor" type="CSGBox3D" parent="RoomA"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(8, 0.5, 8)
+material = SubResource("Mat_floor")
+
+[node name="ACeiling" type="CSGBox3D" parent="RoomA"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.25, 0)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(8, 0.5, 8)
+material = SubResource("Mat_ceiling")
+
+[node name="ASouth" type="CSGBox3D" parent="RoomA"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -4.25)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(8, 4, 0.5)
+material = SubResource("Mat_wall")
+
+[node name="AWest" type="CSGBox3D" parent="RoomA"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 2, 0)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(0.5, 4, 8)
+material = SubResource("Mat_wall")
+
+[node name="AEast" type="CSGBox3D" parent="RoomA"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.25, 2, 0)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(0.5, 4, 8)
+material = SubResource("Mat_wall")
+
+[node name="ANorthW" type="CSGBox3D" parent="RoomA"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.75, 2, 4.25)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(2.5, 4, 0.5)
+material = SubResource("Mat_wall")
+
+[node name="ANorthE" type="CSGBox3D" parent="RoomA"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.75, 2, 4.25)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(2.5, 4, 0.5)
+material = SubResource("Mat_wall")
+
+[node name="HallAB" type="Node3D" parent="."]
+
+[node name="ABFloor" type="CSGBox3D" parent="HallAB"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 6)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(3, 0.5, 4.2)
+material = SubResource("Mat_floor")
+
+[node name="ABCeiling" type="CSGBox3D" parent="HallAB"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.25, 6)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(3, 0.5, 4.2)
+material = SubResource("Mat_ceiling")
+
+[node name="ABWest" type="CSGBox3D" parent="HallAB"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75, 2, 6)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(0.5, 4, 4)
+material = SubResource("Mat_wall")
+
+[node name="ABEast" type="CSGBox3D" parent="HallAB"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 2, 6)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(0.5, 4, 4)
+material = SubResource("Mat_wall")
+
+[node name="RoomB" type="Node3D" parent="."]
+
+[node name="BFloor" type="CSGBox3D" parent="RoomB"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 13)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(12, 0.5, 10)
+material = SubResource("Mat_floor")
+
+[node name="BCeiling" type="CSGBox3D" parent="RoomB"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.25, 13)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(12, 0.5, 10)
+material = SubResource("Mat_ceiling")
+
+[node name="BWest" type="CSGBox3D" parent="RoomB"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.25, 2, 13)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(0.5, 4, 10)
+material = SubResource("Mat_wall")
+
+[node name="BEast" type="CSGBox3D" parent="RoomB"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.25, 2, 13)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(0.5, 4, 10)
+material = SubResource("Mat_wall")
+
+[node name="BSouthW" type="CSGBox3D" parent="RoomB"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.75, 2, 7.75)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(4.5, 4, 0.5)
+material = SubResource("Mat_wall")
+
+[node name="BSouthE" type="CSGBox3D" parent="RoomB"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 2, 7.75)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(4.5, 4, 0.5)
+material = SubResource("Mat_wall")
+
+[node name="BNorth" type="CSGBox3D" parent="RoomB"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 2, 18.25)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(9, 4, 0.5)
+material = SubResource("Mat_wall")
+
+[node name="BPillar" type="CSGBox3D" parent="RoomB"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2, 13)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(1.4, 4, 1.4)
+material = SubResource("Mat_pillar")
+
+[node name="Enemy1" parent="RoomB" instance=ExtResource("2_enemy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0, 15.5)
+
+[node name="Enemy2" parent="RoomB" instance=ExtResource("2_enemy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, 16)
+
+[node name="HallL1" type="Node3D" parent="."]
+
+[node name="L1Floor" type="CSGBox3D" parent="HallL1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, -0.25, 20)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(3, 0.5, 4.2)
+material = SubResource("Mat_floor")
+
+[node name="L1Ceiling" type="CSGBox3D" parent="HallL1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 4.25, 20)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(3, 0.5, 4.2)
+material = SubResource("Mat_ceiling")
+
+[node name="L1West" type="CSGBox3D" parent="HallL1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.75, 2, 20)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(0.5, 4, 4)
+material = SubResource("Mat_wall")
+
+[node name="L1EastStub" type="CSGBox3D" parent="HallL1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.25, 2, 18.5)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(0.5, 4, 1)
+material = SubResource("Mat_wall")
+
+[node name="L1North" type="CSGBox3D" parent="HallL1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 2, 22.25)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(3, 4, 0.5)
+material = SubResource("Mat_wall")
+
+[node name="HallL2" type="Node3D" parent="."]
+
+[node name="L2Floor" type="CSGBox3D" parent="HallL2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, -0.25, 20.5)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(6.2, 0.5, 3)
+material = SubResource("Mat_floor")
+
+[node name="L2Ceiling" type="CSGBox3D" parent="HallL2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 4.25, 20.5)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(6.2, 0.5, 3)
+material = SubResource("Mat_ceiling")
+
+[node name="L2South" type="CSGBox3D" parent="HallL2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 2, 18.75)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(6, 4, 0.5)
+material = SubResource("Mat_wall")
+
+[node name="L2North" type="CSGBox3D" parent="HallL2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 2, 22.25)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(6, 4, 0.5)
+material = SubResource("Mat_wall")
+
+[node name="RoomC" type="Node3D" parent="."]
+
+[node name="CFloor" type="CSGBox3D" parent="RoomC"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, -0.25, 19)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(10, 0.5, 10)
+material = SubResource("Mat_floor")
+
+[node name="CCeiling" type="CSGBox3D" parent="RoomC"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 4.25, 19)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(10, 0.5, 10)
+material = SubResource("Mat_ceiling")
+
+[node name="CWestS" type="CSGBox3D" parent="RoomC"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.75, 2, 16.5)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(0.5, 4, 5)
+material = SubResource("Mat_wall")
+
+[node name="CWestN" type="CSGBox3D" parent="RoomC"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.75, 2, 23)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(0.5, 4, 2)
+material = SubResource("Mat_wall")
+
+[node name="CEastS" type="CSGBox3D" parent="RoomC"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.25, 2, 15)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(0.5, 4, 2)
+material = SubResource("Mat_wall")
+
+[node name="CEastN" type="CSGBox3D" parent="RoomC"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.25, 2, 22)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(0.5, 4, 4)
+material = SubResource("Mat_wall")
+
+[node name="CSouthW" type="CSGBox3D" parent="RoomC"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 2, 13.75)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(2, 4, 0.5)
+material = SubResource("Mat_wall")
+
+[node name="CSouthE" type="CSGBox3D" parent="RoomC"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 2, 13.75)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(4, 4, 0.5)
+material = SubResource("Mat_wall")
+
+[node name="CNorth" type="CSGBox3D" parent="RoomC"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 2, 24.25)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(10, 4, 0.5)
+material = SubResource("Mat_wall")
+
+[node name="Enemy1" parent="RoomC" instance=ExtResource("2_enemy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 21)
+
+[node name="AlcoveC" type="Node3D" parent="."]
+
+[node name="AcFloor" type="CSGBox3D" parent="AlcoveC"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, -0.25, 12)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(4, 0.5, 4.2)
+material = SubResource("Mat_floor")
+
+[node name="AcCeiling" type="CSGBox3D" parent="AlcoveC"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 4.25, 12)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(4, 0.5, 4.2)
+material = SubResource("Mat_ceiling")
+
+[node name="AcWest" type="CSGBox3D" parent="AlcoveC"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.75, 2, 12)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(0.5, 4, 4)
+material = SubResource("Mat_wall")
+
+[node name="AcEast" type="CSGBox3D" parent="AlcoveC"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.25, 2, 12)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(0.5, 4, 4)
+material = SubResource("Mat_wall")
+
+[node name="AcSouth" type="CSGBox3D" parent="AlcoveC"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 2, 9.75)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(4, 4, 0.5)
+material = SubResource("Mat_wall")
+
+[node name="Enemy1" parent="AlcoveC" instance=ExtResource("2_enemy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 11.5)
+
+[node name="RoomD" type="Node3D" parent="."]
+
+[node name="DFloor" type="CSGBox3D" parent="RoomD"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, -0.25, 18)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(16.2, 0.5, 4)
+material = SubResource("Mat_floor")
+
+[node name="DCeiling" type="CSGBox3D" parent="RoomD"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 4.25, 18)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(16.2, 0.5, 4)
+material = SubResource("Mat_ceiling")
+
+[node name="DSouth" type="CSGBox3D" parent="RoomD"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 2, 15.75)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(16, 4, 0.5)
+material = SubResource("Mat_wall")
+
+[node name="DNorthW" type="CSGBox3D" parent="RoomD"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 2, 20.25)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(6, 4, 0.5)
+material = SubResource("Mat_wall")
+
+[node name="DNorthE" type="CSGBox3D" parent="RoomD"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 2, 20.25)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(6, 4, 0.5)
+material = SubResource("Mat_wall")
+
+[node name="Enemy1" parent="RoomD" instance=ExtResource("2_enemy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 0, 18)
+
+[node name="Enemy2" parent="RoomD" instance=ExtResource("2_enemy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 0, 18)
+
+[node name="JogD" type="Node3D" parent="."]
+
+[node name="JFloor" type="CSGBox3D" parent="JogD"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, -0.25, 22)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(4, 0.5, 4.2)
+material = SubResource("Mat_floor")
+
+[node name="JCeiling" type="CSGBox3D" parent="JogD"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 4.25, 22)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(4, 0.5, 4.2)
+material = SubResource("Mat_ceiling")
+
+[node name="JWest" type="CSGBox3D" parent="JogD"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.75, 2, 22)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(0.5, 4, 4)
+material = SubResource("Mat_wall")
+
+[node name="JEast" type="CSGBox3D" parent="JogD"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.25, 2, 22)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(0.5, 4, 4)
+material = SubResource("Mat_wall")
+
+[node name="JNorth" type="CSGBox3D" parent="JogD"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 2, 24.25)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(4, 4, 0.5)
+material = SubResource("Mat_wall")
+
+[node name="Enemy3" parent="JogD" instance=ExtResource("2_enemy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, 22.5)
+
+[node name="RoomE" type="Node3D" parent="."]
+
+[node name="EFloor" type="CSGBox3D" parent="RoomE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46, -0.25, 18)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(16.2, 0.5, 16)
+material = SubResource("Mat_floor")
+
+[node name="ECeiling" type="CSGBox3D" parent="RoomE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46, 4.25, 18)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(16.2, 0.5, 16)
+material = SubResource("Mat_ceiling")
+
+[node name="EWestS" type="CSGBox3D" parent="RoomE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.75, 2, 13)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(0.5, 4, 6)
+material = SubResource("Mat_wall")
+
+[node name="EWestN" type="CSGBox3D" parent="RoomE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.75, 2, 23)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(0.5, 4, 6)
+material = SubResource("Mat_wall")
+
+[node name="EEastS" type="CSGBox3D" parent="RoomE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54.25, 2, 12)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(0.5, 4, 4)
+material = SubResource("Mat_wall")
+
+[node name="EEastN" type="CSGBox3D" parent="RoomE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54.25, 2, 24)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(0.5, 4, 4)
+material = SubResource("Mat_wall")
+
+[node name="ESouth" type="CSGBox3D" parent="RoomE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46, 2, 9.75)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(16, 4, 0.5)
+material = SubResource("Mat_wall")
+
+[node name="ENorth" type="CSGBox3D" parent="RoomE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46, 2, 26.25)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(16, 4, 0.5)
+material = SubResource("Mat_wall")
+
+[node name="EPillarA" type="CSGBox3D" parent="RoomE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43, 2, 15)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(1.4, 4, 1.4)
+material = SubResource("Mat_pillar")
+
+[node name="EPillarB" type="CSGBox3D" parent="RoomE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49, 2, 21)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(1.4, 4, 1.4)
+material = SubResource("Mat_pillar")
+
+[node name="Enemy1" parent="RoomE" instance=ExtResource("2_enemy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41, 0, 12)
+
+[node name="Enemy2" parent="RoomE" instance=ExtResource("2_enemy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 0, 12)
+
+[node name="Enemy3" parent="RoomE" instance=ExtResource("2_enemy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42, 0, 18)
+
+[node name="Enemy4" parent="RoomE" instance=ExtResource("2_enemy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 0, 18)
+
+[node name="Enemy5" parent="RoomE" instance=ExtResource("2_enemy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41, 0, 24)
+
+[node name="Enemy6" parent="RoomE" instance=ExtResource("2_enemy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51, 0, 24)
+
+[node name="RoomF" type="Node3D" parent="."]
+
+[node name="FFloor" type="CSGBox3D" parent="RoomF"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58, -0.25, 18)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(8.2, 0.5, 8)
+material = SubResource("Mat_floor")
+
+[node name="FCeiling" type="CSGBox3D" parent="RoomF"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58, 4.25, 18)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(8.2, 0.5, 8)
+material = SubResource("Mat_ceiling")
+
+[node name="FEast" type="CSGBox3D" parent="RoomF"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.25, 2, 18)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(0.5, 4, 8)
+material = SubResource("Mat_wall")
+
+[node name="FSouth" type="CSGBox3D" parent="RoomF"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58, 2, 13.75)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(8, 4, 0.5)
+material = SubResource("Mat_wall")
+
+[node name="FNorth" type="CSGBox3D" parent="RoomF"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58, 2, 22.25)
+use_collision = true
+collision_layer = 1
+collision_mask = 0
+size = Vector3(8, 4, 0.5)
+material = SubResource("Mat_wall")
+
+[node name="Enemy1" parent="RoomF" instance=ExtResource("2_enemy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57, 0, 16)
+
+[node name="Enemy2" parent="RoomF" instance=ExtResource("2_enemy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 0, 20)
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -2, 0, -2)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="HealthLabel" type="Label" parent="HUD"]
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 280.0
+offset_bottom = 56.0
+theme_override_colors/font_color = Color(0.92, 0.86, 0.78, 1)
+theme_override_font_sizes/font_size = 22
+text = "HP --"
+script = ExtResource("3_hud")
+
+[node name="ClearLabel" type="Label" parent="HUD"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -40.0
+offset_right = 160.0
+offset_bottom = 40.0
+theme_override_colors/font_color = Color(0.92, 0.86, 0.78, 1)
+theme_override_font_sizes/font_size = 48
+text = "CLEAR"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Exit" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61, 1.25, 18)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("4_exit")
+clear_label = NodePath("../HUD/ClearLabel")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Exit"]
+shape = SubResource("BoxShape_exit")
