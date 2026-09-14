@@ -45,6 +45,7 @@ offset_left = -180.0
 offset_top = -120.0
 offset_right = 180.0
 offset_bottom = -60.0
+mouse_filter = 2
 theme_override_colors/font_color = Color(0.9, 0.82, 0.38, 1)
 theme_override_font_sizes/font_size = 42
 text = "+25"
@@ -77,6 +78,7 @@ offset_left = 12.0
 offset_top = 19.0
 offset_right = 28.0
 offset_bottom = 21.0
+mouse_filter = 2
 color = Color(0.9, 0.82, 0.4, 0.9)
 
 [node name="V" type="ColorRect" parent="Crosshair/Pistol"]
@@ -85,6 +87,7 @@ offset_left = 19.0
 offset_top = 12.0
 offset_right = 21.0
 offset_bottom = 28.0
+mouse_filter = 2
 color = Color(0.9, 0.82, 0.4, 0.9)
 
 [node name="Shotgun" type="Control" parent="Crosshair"]
@@ -101,6 +104,7 @@ offset_left = 18.0
 offset_top = 4.0
 offset_right = 22.0
 offset_bottom = 8.0
+mouse_filter = 2
 color = Color(0.9, 0.82, 0.4, 0.9)
 
 [node name="S" type="ColorRect" parent="Crosshair/Shotgun"]
@@ -109,6 +113,7 @@ offset_left = 18.0
 offset_top = 32.0
 offset_right = 22.0
 offset_bottom = 36.0
+mouse_filter = 2
 color = Color(0.9, 0.82, 0.4, 0.9)
 
 [node name="W" type="ColorRect" parent="Crosshair/Shotgun"]
@@ -117,6 +122,7 @@ offset_left = 4.0
 offset_top = 18.0
 offset_right = 8.0
 offset_bottom = 22.0
+mouse_filter = 2
 color = Color(0.9, 0.82, 0.4, 0.9)
 
 [node name="E" type="ColorRect" parent="Crosshair/Shotgun"]
@@ -125,6 +131,7 @@ offset_left = 32.0
 offset_top = 18.0
 offset_right = 36.0
 offset_bottom = 22.0
+mouse_filter = 2
 color = Color(0.9, 0.82, 0.4, 0.9)
 
 [node name="Nailer" type="Control" parent="Crosshair"]
@@ -141,6 +148,7 @@ offset_left = 18.0
 offset_top = 18.0
 offset_right = 22.0
 offset_bottom = 22.0
+mouse_filter = 2
 color = Color(0.72, 0.82, 0.36, 0.95)
 
 [node name="Bottom" type="ColorRect" parent="."]

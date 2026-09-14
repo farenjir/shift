@@ -61,6 +61,7 @@ func _do_beat_1() -> void:
 	_remove_group("shift_beat1")
 	_spawn_from_marker("HumShift1", "res://scenes/hum.tscn")
 	_dim_fixtures(["FixA", "FixB", "FixL", "FixC"])
+	_rebake_nav()
 
 
 func _do_beat_2() -> void:
@@ -71,6 +72,7 @@ func _do_beat_2() -> void:
 	if get_tree().get_first_node_in_group("locker") == null:
 		_spawn_from_marker("LockerShift2", "res://scenes/locker.tscn", [&"locker", &"room_e"])
 	_dim_fixtures(["FixE1", "FixE2"])
+	_rebake_nav()
 
 
 func _kill_named_lights(names: Array) -> void:
@@ -82,7 +84,8 @@ func _kill_named_lights(names: Array) -> void:
 		if light != null and light.has_method("kill_light"):
 			light.kill_light()
 		elif light is OmniLight3D:
-			(light as OmniLight3D).light_energy = 0.03
+			var omni := light as OmniLight3D
+			omni.light_energy = maxf(omni.light_energy * 0.45, 0.55)
 
 
 func _stain_remaining_lights(color: Color) -> void:
@@ -91,7 +94,10 @@ func _stain_remaining_lights(color: Color) -> void:
 		return
 	for child in lights.get_children():
 		if child is OmniLight3D:
-			(child as OmniLight3D).light_color = color
+			var omni := child as OmniLight3D
+			if String(child.name) in ["LightF", "LightD", "LightE3"]:
+				continue
+			omni.light_color = color.lerp(omni.light_color, 0.35)
 
 
 func _dim_fixtures(names: Array) -> void:
@@ -113,16 +119,17 @@ func _shift_environment(step: int) -> void:
 		return
 	var env := we.environment
 	if step == 1:
-		env.background_color = Color(0.22, 0.26, 0.1)
-		env.ambient_light_color = Color(0.34, 0.4, 0.16)
-		env.fog_light_color = Color(0.32, 0.4, 0.14)
-		env.fog_density = 0.046
+		env.background_color = Color(0.32, 0.34, 0.16)
+		env.ambient_light_color = Color(0.52, 0.5, 0.26)
+		env.ambient_light_energy = 0.5
+		env.fog_light_color = Color(0.48, 0.46, 0.22)
+		env.fog_density = 0.028
 	else:
-		env.background_color = Color(0.1, 0.1, 0.06)
-		env.ambient_light_color = Color(0.2, 0.18, 0.1)
-		env.ambient_light_energy = 0.28
-		env.fog_light_color = Color(0.16, 0.14, 0.08)
-		env.fog_density = 0.07
+		env.background_color = Color(0.22, 0.2, 0.12)
+		env.ambient_light_color = Color(0.42, 0.38, 0.2)
+		env.ambient_light_energy = 0.48
+		env.fog_light_color = Color(0.34, 0.3, 0.16)
+		env.fog_density = 0.034
 
 
 func _stain_ceiling() -> void:
@@ -154,3 +161,9 @@ func _spawn_from_marker(marker_name: String, scene_path: String, extra_groups: A
 		inst.add_to_group(String(g))
 	get_parent().add_child(inst)
 	inst.global_position = (marker as Node3D).global_position
+
+
+func _rebake_nav() -> void:
+	var baker := get_tree().get_first_node_in_group("nav_bake")
+	if baker != null and baker.has_method("rebake"):
+		baker.rebake()

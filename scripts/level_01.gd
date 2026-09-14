@@ -7,6 +7,10 @@ func _ready() -> void:
 	LiminalSkin.apply(self)
 	_vary_props()
 	_vary_lights()
+	var baker := Node.new()
+	baker.name = "NavBake"
+	baker.set_script(load("res://scripts/world/nav_bake.gd"))
+	add_child(baker)
 
 
 func _vary_props() -> void:
@@ -39,12 +43,13 @@ func _roll_light(light: OmniLight3D) -> void:
 		base = maxf(light.light_energy, 0.8)
 
 	var roll := randf()
-	if roll < 0.16:
+	if roll < 0.22:
+		var dim := base * randf_range(0.7, 0.85)
 		light.set("enabled_flicker", false)
-		light.set("base_energy", 0.04)
-		light.light_energy = 0.04
+		light.set("base_energy", dim)
+		light.light_energy = dim
 		light.set_process(false)
-	elif roll < 0.58:
+	elif roll < 0.62:
 		light.set("enabled_flicker", true)
 		light.set("base_energy", base)
 		light.set_process(true)

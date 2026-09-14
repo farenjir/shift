@@ -24,6 +24,7 @@ var _vignette_step: int = 0
 
 
 func _ready() -> void:
+	_ignore_mouse(self)
 	banner.visible = false
 	flash.modulate.a = 0.0
 	_apply_vignette()
@@ -134,3 +135,10 @@ func _on_shift(step: int) -> void:
 func _apply_vignette() -> void:
 	var a := 0.08 + float(_vignette_step) * 0.16
 	vignette.color = Color(0.12, 0.1, 0.04, a)
+
+
+func _ignore_mouse(node: Node) -> void:
+	if node is Control:
+		(node as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for child in node.get_children():
+		_ignore_mouse(child)

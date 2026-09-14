@@ -7,7 +7,7 @@ func _ready() -> void:
 	contact_damage = 8
 	contact_range = 1.5
 	contact_cooldown = 0.7
-	aggro_range = 18.0
+	aggro_range = 14.0
 	preferred_range = 8.0
 	projectile_damage = 12
 	projectile_speed = 7.0

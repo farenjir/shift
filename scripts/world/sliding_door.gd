@@ -49,4 +49,9 @@ func open() -> void:
 		sfx.play(&"door")
 	var tween := create_tween()
 	tween.tween_property(self, "position", _closed + slide_axis.normalized() * slide_distance, slide_time)
-	tween.finished.connect(func() -> void: _busy = false)
+	tween.finished.connect(func() -> void:
+		_busy = false
+		var baker := get_tree().get_first_node_in_group("nav_bake")
+		if baker != null and baker.has_method("rebake"):
+			baker.rebake()
+	)

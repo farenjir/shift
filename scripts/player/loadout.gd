@@ -42,8 +42,10 @@ func _ready() -> void:
 		ammo_changed.emit(ammo_type, int(reserves[ammo_type]))
 
 
-func _unhandled_input(event: InputEvent) -> void:
+func _input(event: InputEvent) -> void:
 	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+		return
+	if event.is_echo():
 		return
 	if event.is_action_pressed("weapon_1"):
 		select_slot(0)

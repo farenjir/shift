@@ -60,7 +60,7 @@ func on_player_ready(_player: Node) -> void:
 	_end_open = false
 	get_tree().paused = false
 	_hide_menus()
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	_capture_mouse()
 	var sfx := get_node_or_null("/root/Sfx")
 	if sfx != null and sfx.has_method("start_level_beds"):
 		sfx.start_level_beds()
@@ -82,7 +82,7 @@ func start_run() -> void:
 	_end_open = false
 	get_tree().paused = false
 	_hide_menus()
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	_capture_mouse()
 	get_tree().change_scene_to_file(SLICE_PATH)
 
 
@@ -93,7 +93,7 @@ func restart_run() -> void:
 	_end_open = false
 	get_tree().paused = false
 	_hide_menus()
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	_capture_mouse()
 	get_tree().change_scene_to_file(level_path)
 
 
@@ -123,15 +123,15 @@ func pause() -> void:
 	_paused = true
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	_pause_root.visible = true
+	_set_menu_open(_pause_root, true)
 	_refresh_sens()
 
 
 func resume() -> void:
 	_paused = false
 	get_tree().paused = false
-	_pause_root.visible = false
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	_set_menu_open(_pause_root, false)
+	_capture_mouse()
 
 
 func player_died() -> void:
@@ -142,8 +142,8 @@ func player_died() -> void:
 	_paused = false
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	_pause_root.visible = false
-	_death_root.visible = true
+	_set_menu_open(_pause_root, false)
+	_set_menu_open(_death_root, true)
 	_death_stats.text = "TIME  %s\nKILLS  %d" % [_fmt_time(run_time), kills]
 
 
@@ -155,8 +155,8 @@ func level_cleared() -> void:
 	_paused = false
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	_pause_root.visible = false
-	_clear_root.visible = true
+	_set_menu_open(_pause_root, false)
+	_set_menu_open(_clear_root, true)
 	_clear_stats.text = "TIME  %s\nKILLS  %d\nSHIFTS  %d\nSECRETS  %d / %d" % [
 		_fmt_time(run_time), kills, shifts, secrets, SECRETS_TOTAL
 	]
@@ -213,9 +213,30 @@ func _fmt_time(seconds: float) -> String:
 
 
 func _hide_menus() -> void:
-	_pause_root.visible = false
-	_death_root.visible = false
-	_clear_root.visible = false
+	_set_menu_open(_pause_root, false)
+	_set_menu_open(_death_root, false)
+	_set_menu_open(_clear_root, false)
+
+
+func _set_menu_open(root: Control, open: bool) -> void:
+	if root == null:
+		return
+	root.visible = open
+	root.mouse_filter = Control.MOUSE_FILTER_STOP if open else Control.MOUSE_FILTER_IGNORE
+	for child in root.get_children():
+		if child is Control:
+			(child as Control).mouse_filter = Control.MOUSE_FILTER_STOP if open else Control.MOUSE_FILTER_IGNORE
+
+
+func _capture_mouse() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	call_deferred("_capture_mouse_now")
+
+
+func _capture_mouse_now() -> void:
+	if _paused or _end_open or _is_title():
+		return
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
 func _refresh_sens() -> void:
@@ -278,15 +299,17 @@ func _build_shell() -> void:
 func _make_dim(title: String) -> Control:
 	var root := Control.new()
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
-	root.mouse_filter = Control.MOUSE_FILTER_STOP
+	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.process_mode = Node.PROCESS_MODE_ALWAYS
 	var dim := ColorRect.new()
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	dim.color = Color(0.05, 0.045, 0.02, 0.78)
 	root.add_child(dim)
 	var center := CenterContainer.new()
 	center.name = "Center"
 	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(center)
 	var box := VBoxContainer.new()
 	box.name = "Box"

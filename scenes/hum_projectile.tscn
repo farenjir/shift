@@ -17,7 +17,7 @@ height = 0.28
 
 [node name="HumProjectile" type="Area3D"]
 collision_layer = 0
-collision_mask = 2
+collision_mask = 3
 monitoring = true
 monitorable = false
 script = ExtResource("1_bolt")

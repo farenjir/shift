@@ -9,7 +9,7 @@ func _ready() -> void:
 	contact_damage = 15
 	contact_range = 1.8
 	contact_cooldown = 0.6
-	aggro_range = 18.0
+	aggro_range = 14.0
 	voice = &"stain"
 	silhouette = Color(0.78, 0.16, 0.12)
 	super._ready()
